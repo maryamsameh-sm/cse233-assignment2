@@ -1,0 +1,33 @@
+Assignment 2 – CSE233 Operating Systems
+Name: maryam mohamed sameh salah
+
+1. Exercise 1 – Using fork()
+I wrote process_creation.c which uses the fork() system call.
+When fork() is called:
+- It creates a new child process (duplicate of the parent).
+- Returns 0 in the child → prints "This is the child process"
+- Returns child PID in parent → prints parent and child PIDs
+Both processes run the same code after fork().
+
+2. Exercise 5 – Role of the Linker
+I created two files:
+- file1.c → contains the function definition hello()
+- file2.c → contains main() and declaration of hello()
+
+The command:
+gcc file1.c file2.c -o output_program
+
+The Linker combines both object files and resolves the reference to hello() from file2.c to its definition in file1.c.
+If I modify file1.c and recompile both files, the change appears → proves the linker is responsible for linking.
+
+3. Exercise 6 – Role of the Loader
+I compiled simple_program.c and used:
+ldd simple_program
+
+The Loader (part of the OS) loads the executable and all required shared libraries into memory at runtime.
+Important libraries shown:
+- libc.so.6 → C standard library (contains printf)
+- ld-linux-x86-64.so.2 → the dynamic loader itself
+
+Without the loader, the program cannot run even if compiled successfully.
+
